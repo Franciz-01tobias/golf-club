@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TCB ICT Officer — Datacentre &amp; Server Admin Aptitude Test (VM Focus)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #12202c;
+    --muted: #516270;
+    --line: #d2dbe3;
+    --paper: #eef3f6;
+    --card: #ffffff;
+    --brand: #0b3d2e;
+    --brand-2: #1f6f54;
+    --accent: #0e6e8c;
+    --correct: #e8f5ef;
+    --correct-border: #1f6f54;
+    --shadow: 0 10px 30px rgba(18, 32, 44, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 480px at 8% -12%, rgba(14,110,140,.14), transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, rgba(31,111,84,.12), transparent 50%),
+      linear-gradient(180deg, #e7eef3 0%, var(--paper) 40%, #e9f1ec 100%);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    width: min(920px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.5rem 0 4rem;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: .75rem 1rem;
+    margin: 0 0 1.25rem;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  .toolbar .left { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .toolbar button, .toolbar a.btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .55rem .9rem;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .toolbar button.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .toolbar button:hover, .toolbar a.btn:hover { border-color: var(--brand-2); }
+  .mode-pill {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--brand);
+    background: #e7f2ec;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, var(--brand) 0%, #0f4f3b 55%, #163a48 100%);
+    color: #f4faf7;
+    border-radius: 20px;
+    padding: 2rem 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -40% 40%;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255,255,255,.12), transparent 65%);
+  }
+  .hero .eyebrow {
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    font-weight: 700;
+    opacity: .8;
+    margin: 0 0 .6rem;
+  }
+  .hero h1 {
+    font-family: "IBM Plex Serif", serif;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.2;
+    margin: 0 0 .75rem;
+    max-width: 18ch;
+    position: relative;
+    z-index: 1;
+  }
+  .hero p {
+    margin: 0;
+    max-width: 52ch;
+    color: rgba(244,250,247,.9);
+    position: relative;
+    z-index: 1;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .meta div {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    padding: .7rem .8rem;
+  }
+  .meta span { display: block; font-size: .72rem; opacity: .75; }
+  .meta strong { font-size: .95rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .card h2, .part > h2 {
+    font-family: "IBM Plex Serif", serif;
+    font-size: 1.25rem;
+    margin: 0 0 .75rem;
+    color: var(--brand);
+  }
+  .instructions ol { margin: .4rem 0 0 1.1rem; padding: 0; }
+  .instructions li { margin: .25rem 0; }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+  .field label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: .25rem;
+  }
+  .field .line {
+    border: none;
+    border-bottom: 1.5px solid var(--line);
+    min-height: 1.8rem;
+  }
+
+  .part { margin: 1.5rem 0 2rem; }
+  .part > h2 {
+    position: sticky;
+    top: 4.2rem;
+    background: rgba(238,243,246,.94);
+    backdrop-filter: blur(8px);
+    padding: .55rem 0;
+    z-index: 10;
+    border-bottom: 2px solid rgba(11,61,46,.18);
+  }
+
+  .question {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1rem 1.1rem 1.05rem;
+    margin: .85rem 0;
+  }
+  .question h3 {
+    margin: 0 0 .7rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .qnum { color: var(--accent); margin-right: .25rem; }
+
+  .options { display: grid; gap: .4rem; }
+  .option {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .65rem;
+    align-items: start;
+    padding: .55rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfcfd;
+  }
+  .letter {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    display: inline-grid;
+    place-items: center;
+    font-size: .78rem;
+    font-weight: 700;
+    background: #e8eef2;
+    color: var(--ink);
+  }
+  body.show-answers .option.correct {
+    background: var(--correct);
+    border-color: var(--correct-border);
+  }
+  .badge {
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--brand);
+    background: #d9eee4;
+    padding: .2rem .45rem;
+    border-radius: 999px;
+    align-self: center;
+  }
+
+  .answer-panel {
+    margin-top: .75rem;
+    padding: .75rem .85rem;
+    border-left: 4px solid var(--brand-2);
+    background: #f3faf6;
+    border-radius: 0 10px 10px 0;
+    font-size: .94rem;
+  }
+  .answer-line { margin-bottom: .35rem; }
+  .explain { color: var(--muted); }
+
+  /* Candidate mode hides answers */
+  body:not(.show-answers) .answer-only { display: none !important; }
+
+  .key-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+  }
+  .key-table td {
+    border: 1px solid var(--line);
+    padding: .45rem .55rem;
+    width: 20%;
+  }
+
+  .footer-note {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: .88rem;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .fields { grid-template-columns: 1fr; }
+    .part > h2 { top: 5.6rem; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .hero, .card, .question, .part > h2 {
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .part > h2 { position: static; background: none; }
+    .wrap { width: 100%; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="left">
+        <button type="button" class="primary" id="toggleAnswers">Show answers</button>
+        <button type="button" id="printBtn">Print</button>
+        <a class="btn" href="#answer-key">Answer key</a>
+      </div>
+      <span class="mode-pill" id="modePill">Candidate mode</span>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">Tanzania Commercial Bank</p>
+      <h1>ICT Officer Aptitude Test</h1>
+      <p>Datacentre &amp; Server Administrator — VM / VMware focused assessment aligned to the May 2026 recruitment advert.</p>
+      <div class="meta">
+        <div><span>Questions</span><strong>100</strong></div>
+        <div><span>Duration</span><strong>120 minutes</strong></div>
+        <div><span>Marks</span><strong>100 (1 each)</strong></div>
+        <div><span>Pass mark</span><strong>70%</strong></div>
+      </div>
+    </header>
+
+    <section class="card instructions">
+      <h2>Instructions</h2>
+      <ol>
+        <li>Answer all questions.</li>
+        <li>Choose <strong>one</strong> best answer for each question (A–D).</li>
+        <li>Record answers clearly (question number + letter).</li>
+        <li>No phones or external notes unless permitted by the invigilator.</li>
+      </ol>
+      <div class="fields">
+        <div class="field"><label>Candidate name</label><div class="line"></div></div>
+        <div class="field"><label>Date</label><div class="line"></div></div>
+        <div class="field"><label>Score / 100</label><div class="line"></div></div>
+      </div>
+    </section>
+
+    <section class="part"><h2>Part 1 — VMware architecture &amp; ESXi / vCenter (Q1–Q15)</h2>
+
+    <article class="question" id="q1" data-answer="B">
+      <h3><span class="qnum">Q1.</span> VMware vSphere primarily provides:</h3>
+      <div class="options">
+        <label class="option"><span class="letter">A</span><span>Email routing only</span></label><label class="option correct"><span class="letter">B</span><span>Server hardware virtualization and cluster management</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">C</span><span>Only desktop wallpaper management</span></label><label class="option"><span class="letter">D</span><span>Core banking interest calculation</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> B</div>
+          <div class="explain"><strong>Explanation:</strong> vSphere (ESXi + vCenter) is the enterprise hypervisor stack named in the advert; VCTA is highly desired.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q2" data-answer="A">
+      <h3><span class="qnum">Q2.</span> ESXi is best described as:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>The VMware hypervisor that runs virtual machines on physical hosts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A Windows domain controller role</span></label><label class="option"><span class="letter">C</span><span>A Fibre Channel switch OS</span></label><label class="option"><span class="letter">D</span><span>A backup tape format</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> ESXi is the host hypervisor; datacentre admins install, patch, and operate ESXi hosts daily.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q3" data-answer="A">
+      <h3><span class="qnum">Q3.</span> vCenter Server is used mainly to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Centrally manage ESXi hosts, VMs, clusters, and related features</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Replace Active Directory entirely</span></label><label class="option"><span class="letter">C</span><span>Route SMTP mail</span></label><label class="option"><span class="letter">D</span><span>Print cheques</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Clustering features (HA, DRS, vMotion orchestration) are managed through vCenter.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q4" data-answer="A">
+      <h3><span class="qnum">Q4.</span> A cluster in vSphere is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>A group of ESXi hosts managed together for HA/DRS and resource pooling</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A single USB disk</span></label><label class="option"><span class="letter">C</span><span>Only one powered-off VM</span></label><label class="option"><span class="letter">D</span><span>A Kubernetes Pod</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Clusters underpin availability and load balancing for bank workloads.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q5" data-answer="A">
+      <h3><span class="qnum">Q5.</span> Which statement about management plane vs data plane is correct?</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>If vCenter is down, running VMs on ESXi usually keep running</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>If vCenter is down, all VMs always power off immediately</span></label><label class="option"><span class="letter">C</span><span>ESXi cannot run without Outlook</span></label><label class="option"><span class="letter">D</span><span>vCenter stores all VM disk blocks inside AD</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Management impact ≠ automatic VM outage—important for 2nd-line incident response.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q6" data-answer="A">
+      <h3><span class="qnum">Q6.</span> VMware Tools on a guest VM provide:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Better drivers, time sync, graceful shutdown, and improved management</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Automatic SAN zoning</span></label><label class="option"><span class="letter">C</span><span>Free Exchange licenses</span></label><label class="option"><span class="letter">D</span><span>Replacement for backups</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Outdated/missing VMware Tools cause performance and manageability issues.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q7" data-answer="A">
+      <h3><span class="qnum">Q7.</span> A VM’s virtual hardware version mainly affects:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Which ESXi features/compatibility the VM can use</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>The bank’s interest rate</span></label><label class="option"><span class="letter">C</span><span>The physical rack colour</span></label><label class="option"><span class="letter">D</span><span>DNS TTL only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Upgrading hardware compatibility is planned after host upgrades.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q8" data-answer="A">
+      <h3><span class="qnum">Q8.</span> Lockdown Mode on ESXi is used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Restrict direct host access and force management via vCenter (security hardening)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Disable all VMs permanently</span></label><label class="option"><span class="letter">C</span><span>Turn off SANs</span></label><label class="option"><span class="letter">D</span><span>Delete datastores</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Aligns with maintaining information security across server infrastructure.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q9" data-answer="A">
+      <h3><span class="qnum">Q9.</span> DCUI on an ESXi host is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>The Direct Console User Interface on the host console</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A Veeam repository type</span></label><label class="option"><span class="letter">C</span><span>An Exchange DAG member</span></label><label class="option"><span class="letter">D</span><span>A Rancher node pool</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Used for basic network/password/maintenance when remote management fails.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q10" data-answer="A">
+      <h3><span class="qnum">Q10.</span> Which inventory object represents a VM’s files location?</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Datastore</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Distributed Port Group only</span></label><label class="option"><span class="letter">C</span><span>AD Site</span></label><label class="option"><span class="letter">D</span><span>MX record</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> VMDKs, VMX, snapshots, and ISOs live on datastores (VMFS/NFS/vSAN, etc.).</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q11" data-answer="A">
+      <h3><span class="qnum">Q11.</span> Content Libraries are useful to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Store and distribute templates/ISOs/OVAs consistently</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Replace firewalls</span></label><label class="option"><span class="letter">C</span><span>Configure FC zoning</span></label><label class="option"><span class="letter">D</span><span>Issue bank cards</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Supports standardized builds—position objective emphasizes standardized functions.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q12" data-answer="A">
+      <h3><span class="qnum">Q12.</span> An OVF/OVA package is used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Export/import a VM or vApp as a portable template package</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Format a LUN</span></label><label class="option"><span class="letter">C</span><span>Reset BIOS only</span></label><label class="option"><span class="letter">D</span><span>Create a CIFS share ACL</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Common for appliance deployment and migrations between environments.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q13" data-answer="A">
+      <h3><span class="qnum">Q13.</span> VCTA certification primarily validates:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Foundational VMware technical associate-level skills</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Branch teller operations</span></label><label class="option"><span class="letter">C</span><span>Credit scoring models</span></label><label class="option"><span class="letter">D</span><span>Physical security guard duties</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert lists VCTA as highly desired.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q14" data-answer="A">
+      <h3><span class="qnum">Q14.</span> Host profiles help:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Standardize and check ESXi configuration compliance</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Backup Exchange mailboxes directly</span></label><label class="option"><span class="letter">C</span><span>Deduplicate tapes</span></label><label class="option"><span class="letter">D</span><span>Create AD users</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Reduces configuration drift across many hosts.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q15" data-answer="A">
+      <h3><span class="qnum">Q15.</span> Image Builder / Auto Deploy concepts relate to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Scalable/stateless or standardized ESXi deployment methods</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Creating loan products</span></label><label class="option"><span class="letter">C</span><span>Printing statements</span></label><label class="option"><span class="letter">D</span><span>Mobile money USSD codes</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Useful knowledge for larger datacentre server fleets.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 2 — VM lifecycle, compute, HA, DRS, vMotion (Q16–Q30)</h2>
+
+    <article class="question" id="q16" data-answer="A">
+      <h3><span class="qnum">Q16.</span> Creating a VM from a template is preferred because it:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Deploys a consistent golden build quickly</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Always deletes old VMs</span></label><label class="option"><span class="letter">C</span><span>Bypasses security forever</span></label><label class="option"><span class="letter">D</span><span>Removes the need for IP addresses</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Standard builds reduce misconfiguration and speed projects.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q17" data-answer="A">
+      <h3><span class="qnum">Q17.</span> vMotion is used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Live-migrate a running VM between hosts with no downtime</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Cold-copy only after shutdown always</span></label><label class="option"><span class="letter">C</span><span>Delete snapshots</span></label><label class="option"><span class="letter">D</span><span>Format datastores</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Core skill for maintenance and balancing without outage.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q18" data-answer="A">
+      <h3><span class="qnum">Q18.</span> Storage vMotion moves:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>VM disks between datastores, typically without downtime</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Users between AD OUs only</span></label><label class="option"><span class="letter">C</span><span>Physical SAN switches between racks automatically</span></label><label class="option"><span class="letter">D</span><span>DNS zones only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Critical during storage upgrades/migrations in the bank.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q19" data-answer="A">
+      <h3><span class="qnum">Q19.</span> VMware HA primarily:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Restarts VMs on other hosts if a host fails</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Prevents all CPU usage</span></label><label class="option"><span class="letter">C</span><span>Replaces backups</span></label><label class="option"><span class="letter">D</span><span>Encrypts Outlook</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Directly supports “highest levels of systems and infrastructure availability.”</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q20" data-answer="A">
+      <h3><span class="qnum">Q20.</span> Admission Control in an HA cluster:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Reserves capacity so failover restarts are feasible</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Disables vMotion</span></label><label class="option"><span class="letter">C</span><span>Deletes idle VMs</span></label><label class="option"><span class="letter">D</span><span>Turns off logging</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Misconfigured admission control is a common reason VMs do not restart after failure.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q21" data-answer="A">
+      <h3><span class="qnum">Q21.</span> DRS is used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Balance VM CPU/memory load across hosts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Backup to tape only</span></label><label class="option"><span class="letter">C</span><span>Create mailboxes</span></label><label class="option"><span class="letter">D</span><span>Zone FC switches</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Improves performance and scalability of virtual clusters.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q22" data-answer="A">
+      <h3><span class="qnum">Q22.</span> An anti-affinity rule might be used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Keep primary and secondary app VMs on different hosts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Force both domain controllers onto one host always</span></label><label class="option"><span class="letter">C</span><span>Disable HA</span></label><label class="option"><span class="letter">D</span><span>Remove networking</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Protects against single-host failure for critical pairs.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q23" data-answer="A">
+      <h3><span class="qnum">Q23.</span> A VM snapshot is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>A point-in-time capture of VM state/disks for short-term rollback</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A full DR strategy by itself</span></label><label class="option"><span class="letter">C</span><span>An offsite immutable backup automatically</span></label><label class="option"><span class="letter">D</span><span>A SAN zone</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Snapshots are not backups; long-lived snapshots hurt performance/space.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q24" data-answer="A">
+      <h3><span class="qnum">Q24.</span> Leaving many snapshots for weeks commonly causes:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Datastore space growth and performance degradation</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Faster vMotion always</span></label><label class="option"><span class="letter">C</span><span>Free licenses</span></label><label class="option"><span class="letter">D</span><span>Automatic patching</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Daily hygiene for VM admins supporting production banks.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q25" data-answer="A">
+      <h3><span class="qnum">Q25.</span> Resource shares/limits/reservations control:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>How VMs compete for CPU and memory</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only printer priority</span></label><label class="option"><span class="letter">C</span><span>Tape barcodes</span></label><label class="option"><span class="letter">D</span><span>MX preference only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Helps manage noisy neighbours and critical VM priority.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q26" data-answer="A">
+      <h3><span class="qnum">Q26.</span> Ballooning / memory reclamation may occur when:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Host memory is under contention</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Datastore is on NFS only</span></label><label class="option"><span class="letter">C</span><span>VM has no NIC</span></label><label class="option"><span class="letter">D</span><span>vCenter is upgraded</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Performance troubleshooting skill for overcommitted hosts.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q27" data-answer="A">
+      <h3><span class="qnum">Q27.</span> Cold migration differs from vMotion because cold migration:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Requires the VM to be powered off (for host/storage moves without live migrate)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Is always faster than vMotion for powered-on VMs</span></label><label class="option"><span class="letter">C</span><span>Deletes the VM</span></label><label class="option"><span class="letter">D</span><span>Needs no datastore</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Understand options when live migration is not possible.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q28" data-answer="A">
+      <h3><span class="qnum">Q28.</span> Fault Tolerance (FT) differs from HA because FT:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Maintains a live secondary VM for continuous availability (limited use cases)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only restarts after crash like classic HA</span></label><label class="option"><span class="letter">C</span><span>Is a backup product</span></label><label class="option"><span class="letter">D</span><span>Replaces SAN multipathing</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advanced availability concept; HA is more commonly used broadly.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q29" data-answer="A">
+      <h3><span class="qnum">Q29.</span> During ESXi host patching, best practice is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Place host in maintenance mode, evacuate VMs (vMotion), patch, then exit and verify</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Patch all hosts simultaneously at peak with VMs running unmanaged</span></label><label class="option"><span class="letter">C</span><span>Delete the cluster first</span></label><label class="option"><span class="letter">D</span><span>Disable backups for a month</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Combines virtualization ops with security patching responsibilities.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q30" data-answer="A">
+      <h3><span class="qnum">Q30.</span> If some VMs do not restart after host failure, check first:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>HA settings, admission control, datastore heartbeats, VM overrides, affinity rules, resources</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only the office coffee machine</span></label><label class="option"><span class="letter">C</span><span>Only keyboard layout</span></label><label class="option"><span class="letter">D</span><span>Only desk numbers</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Classic 2nd-line virtualization incident checklist.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 3 — VM storage: datastores, SAN/NAS, snapshots (Q31–Q45)</h2>
+
+    <article class="question" id="q31" data-answer="A">
+      <h3><span class="qnum">Q31.</span> A VMFS datastore is typically presented from:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Block storage LUN (SAN/iSCSI/FC) formatted with VMFS</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only a USB mouse</span></label><label class="option"><span class="letter">C</span><span>An MX record</span></label><label class="option"><span class="letter">D</span><span>A printer queue</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Links VMware ops to SAN administration in the advert.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q32" data-answer="A">
+      <h3><span class="qnum">Q32.</span> An NFS datastore is an example of:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>NAS file storage used as a VMware datastore</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Local DAS only always</span></label><label class="option"><span class="letter">C</span><span>Fibre Channel zoning</span></label><label class="option"><span class="letter">D</span><span>Exchange transport</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert requires NAS/DAS/SAN knowledge—NFS datastores are common NAS use.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q33" data-answer="A">
+      <h3><span class="qnum">Q33.</span> DAS for a hypervisor typically means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Disks local to that host (not shared cluster storage)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Always shared across 32 hosts</span></label><label class="option"><span class="letter">C</span><span>Cloud object storage only</span></label><label class="option"><span class="letter">D</span><span>Tape library</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> DAS vs shared storage affects HA/vMotion design.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q34" data-answer="A">
+      <h3><span class="qnum">Q34.</span> Primary difference: SAN vs NAS for virtualization:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>SAN presents block (often VMFS); NAS presents files (often NFS)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>SAN is Windows-only</span></label><label class="option"><span class="letter">C</span><span>NAS cannot store VMDKs</span></label><label class="option"><span class="letter">D</span><span>SAN cannot be monitored</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Core storage concept for datacentre &amp; server admin role.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q35" data-answer="A">
+      <h3><span class="qnum">Q35.</span> A LUN in a VMware context is often:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>The SAN volume presented to ESXi and used as a datastore (or RDM)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A vCenter tag only</span></label><label class="option"><span class="letter">C</span><span>A Linux user</span></label><label class="option"><span class="letter">D</span><span>A Veeam license key</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Storage provisioning/masking is daily work with VM farms.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q36" data-answer="A">
+      <h3><span class="qnum">Q36.</span> Multipathing (NMP/MPIO) on ESXi provides:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Redundant storage paths and failover/load balance policies</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Email encryption</span></label><label class="option"><span class="letter">C</span><span>AD replication</span></label><label class="option"><span class="letter">D</span><span>Container networking only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Path failures are a top cause of datastore connectivity incidents.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q37" data-answer="A">
+      <h3><span class="qnum">Q37.</span> RDM (Raw Device Mapping) is used when:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>A VM needs direct access to a SAN LUN (specific app/clustering cases)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>You want to disable all disks</span></label><label class="option"><span class="letter">C</span><span>You only use ISO files</span></label><label class="option"><span class="letter">D</span><span>You delete VMFS</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Less common than VMDKs, but important SAN+VM knowledge.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q38" data-answer="A">
+      <h3><span class="qnum">Q38.</span> Thin-provisioned VMDK means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Space is allocated as data is written (monitor datastore free space)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>The VMDK is always fully pre-allocated</span></label><label class="option"><span class="letter">C</span><span>Backup is disabled</span></label><label class="option"><span class="letter">D</span><span>HA is off</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Overcommit risk ties to capacity monitoring responsibilities.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q39" data-answer="A">
+      <h3><span class="qnum">Q39.</span> Datastore at 100% used commonly causes:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>VMs to pause/fail and snapshot/backup problems</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Instant free vMotion licenses</span></label><label class="option"><span class="letter">C</span><span>Faster Exchange</span></label><label class="option"><span class="letter">D</span><span>Automatic DR success</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Availability/performance monitoring of storage for VMs.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q40" data-answer="A">
+      <h3><span class="qnum">Q40.</span> Storage I/O Control (SIOC) / I/O shares help:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Manage contention when multiple VMs fight for datastore I/O</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Create CIFS users</span></label><label class="option"><span class="letter">C</span><span>Patch vCenter plugins only</span></label><label class="option"><span class="letter">D</span><span>Replace Veeam</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Noisy-neighbour control on shared VM storage.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q41" data-answer="A">
+      <h3><span class="qnum">Q41.</span> Zoning on FC switches for ESXi clusters should:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Allow required host HBAs to see required storage targets</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Open all WWNs to everything always</span></label><label class="option"><span class="letter">C</span><span>Be changed without documentation</span></label><label class="option"><span class="letter">D</span><span>Be ignored if using vMotion</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> SAN operational discipline for virtualized banks.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q42" data-answer="A">
+      <h3><span class="qnum">Q42.</span> CIFS/SMB shares in a VMware bank environment are commonly:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Business file shares on NAS/file-server VMs (not the same as NFS datastores)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>The only way to boot ESXi</span></label><label class="option"><span class="letter">C</span><span>Required for vMotion</span></label><label class="option"><span class="letter">D</span><span>Used instead of VMX files</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert calls out CIFS share operations with business units—often on file-server VMs.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q43" data-answer="A">
+      <h3><span class="qnum">Q43.</span> Before Storage vMotion of a critical DB VM:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Check datastore capacity/performance, paths, snapshots, and change window</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Delete the VM first</span></label><label class="option"><span class="letter">C</span><span>Disable all monitoring permanently</span></label><label class="option"><span class="letter">D</span><span>Format both datastores</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Storage projects/migrations require planning and organizing skills.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q44" data-answer="A">
+      <h3><span class="qnum">Q44.</span> Array snapshots vs VMware snapshots:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Both are point-in-time, but different layers; neither alone replaces offsite backup policy</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>They are identical always</span></label><label class="option"><span class="letter">C</span><span>Array snapshots delete VMs</span></label><label class="option"><span class="letter">D</span><span>VMware snapshots are always immutable offsite copies</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Understanding protection layers (hypervisor vs storage vs backup).</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q45" data-answer="A">
+      <h3><span class="qnum">Q45.</span> vSAN (if used) is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>VMware software-defined shared storage using host disks</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A Microsoft mail protocol</span></label><label class="option"><span class="letter">C</span><span>A Linux package manager</span></label><label class="option"><span class="letter">D</span><span>A tape encryption standard</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Broader virtualization/storage product awareness for modern datacentres.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 4 — VM networking (Q46–Q52)</h2>
+
+    <article class="question" id="q46" data-answer="A">
+      <h3><span class="qnum">Q46.</span> A vSwitch / virtual switch connects:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>VM vNICs to physical NICs/uplinks and port groups</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>SAN LUNs to tapes only</span></label><label class="option"><span class="letter">C</span><span>AD sites to MX records only</span></label><label class="option"><span class="letter">D</span><span>Backup repositories to printers</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Basic VM network administration.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q47" data-answer="A">
+      <h3><span class="qnum">Q47.</span> A Port Group typically defines:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Network policy/VLAN for VM connections</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Disk provisioning type only</span></label><label class="option"><span class="letter">C</span><span>Snapshot size</span></label><label class="option"><span class="letter">D</span><span>HA restart priority only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Misplaced VLANs are a common cause of “VM up but app unreachable.”</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q48" data-answer="A">
+      <h3><span class="qnum">Q48.</span> A Distributed Switch (VDS) advantage is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Centralized network config across many hosts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Automatic Exchange CU install</span></label><label class="option"><span class="letter">C</span><span>Free SAN capacity</span></label><label class="option"><span class="letter">D</span><span>Removal of firewalls</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Useful in larger clusters for consistency.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q49" data-answer="A">
+      <h3><span class="qnum">Q49.</span> VM network performance issues—useful checks include:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>vNIC type, packet loss, uplink health, VLAN tags, guest tools/drivers</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only mouse DPI</span></label><label class="option"><span class="letter">C</span><span>Only chair height</span></label><label class="option"><span class="letter">D</span><span>Only logo colour</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> 2nd-line troubleshooting across compute/network boundary.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q50" data-answer="A">
+      <h3><span class="qnum">Q50.</span> Separating management, vMotion, and VM traffic is recommended to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Improve security and performance isolation</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Increase ransomware success</span></label><label class="option"><span class="letter">C</span><span>Disable logging</span></label><label class="option"><span class="letter">D</span><span>Reduce the need for DNS</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Standard VMware network design hygiene for banks.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q51" data-answer="A">
+      <h3><span class="qnum">Q51.</span> Jumbo frames for vMotion/storage networks require:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>End-to-end MTU consistency</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Disabling all NICs</span></label><label class="option"><span class="letter">C</span><span>Turning off vCenter</span></label><label class="option"><span class="letter">D</span><span>Deleting port groups</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Partial jumbo config causes hard-to-diagnose issues.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q52" data-answer="A">
+      <h3><span class="qnum">Q52.</span> If a VM cannot ping its gateway after vMotion:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Check port group/VLAN consistency across hosts and uplink trunks</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Reformat the SAN</span></label><label class="option"><span class="letter">C</span><span>Delete VMware Tools as first step</span></label><label class="option"><span class="letter">D</span><span>Disable HA forever</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Classic cluster networking inconsistency symptom.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 5 — VM backup, replication &amp; DR / Veeam (Q53–Q68)</h2>
+
+    <article class="question" id="q53" data-answer="A">
+      <h3><span class="qnum">Q53.</span> Veeam Backup &amp; Replication is primarily used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Back up and restore VMs/data and optionally replicate VMs</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Design bank products</span></label><label class="option"><span class="letter">C</span><span>Replace core switches</span></label><label class="option"><span class="letter">D</span><span>Manage HR leave</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert lists Veeam BR as highly desired.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q54" data-answer="A">
+      <h3><span class="qnum">Q54.</span> Image-level VM backup typically captures:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>The VM disks/configuration at hypervisor level (often app-aware)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only the desktop shortcut</span></label><label class="option"><span class="letter">C</span><span>Only DNS cache</span></label><label class="option"><span class="letter">D</span><span>Only printer drivers</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Standard approach for protecting virtual machines.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q55" data-answer="A">
+      <h3><span class="qnum">Q55.</span> Application-aware processing helps when backing up:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>VMs running Exchange/SQL/AD-like transactional apps</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Powered-off templates only</span></label><label class="option"><span class="letter">C</span><span>Empty resource pools</span></label><label class="option"><span class="letter">D</span><span>Distributed switches</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Consistency for Exchange and databases on VMs.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q56" data-answer="A">
+      <h3><span class="qnum">Q56.</span> Backup vs replication for VMs:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Backup retains recovery points; replication keeps a warm copy for faster failover</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>They are the same setting</span></label><label class="option"><span class="letter">C</span><span>Replication only works on printers</span></label><label class="option"><span class="letter">D</span><span>Backup cannot restore files</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Position objective: backup, replication, and recovery program.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q57" data-answer="A">
+      <h3><span class="qnum">Q57.</span> RPO means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Maximum acceptable data loss measured in time</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Maximum time to restore service</span></label><label class="option"><span class="letter">C</span><span>Number of ESXi hosts</span></label><label class="option"><span class="letter">D</span><span>vCPU count</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Drives backup/replication job schedules for VM tiers.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q58" data-answer="A">
+      <h3><span class="qnum">Q58.</span> RTO means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Maximum acceptable time to restore service</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Maximum data loss only</span></label><label class="option"><span class="letter">C</span><span>Datastore block size</span></label><label class="option"><span class="letter">D</span><span>VLAN ID</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> DR runbooks for VM failover must meet RTO.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q59" data-answer="A">
+      <h3><span class="qnum">Q59.</span> Bare-metal restore in a virtualized bank still matters for:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Physical hosts/appliances and full-system recovery cases</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only wallpapers</span></label><label class="option"><span class="letter">C</span><span>Only mouse devices</span></label><label class="option"><span class="letter">D</span><span>Only cables</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert requires bare-metal and VM backup capability.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q60" data-answer="A">
+      <h3><span class="qnum">Q60.</span> “Unable to snapshot VM” during Veeam job—first actions:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Check existing snapshots, VMware Tools/VSS, datastore space, permissions, logs; fix and re-run</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Ignore until year-end</span></label><label class="option"><span class="letter">C</span><span>Delete the VM from disk</span></label><label class="option"><span class="letter">D</span><span>Disable all alerts permanently</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Monitor and correct critical backup issues—key responsibility.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q61" data-answer="A">
+      <h3><span class="qnum">Q61.</span> A backup repository at 98% full risks:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Failed VM backup jobs and unprotected workloads</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Faster HA restarts always</span></label><label class="option"><span class="letter">C</span><span>Free vSphere licenses</span></label><label class="option"><span class="letter">D</span><span>Automatic patch compliance</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Capacity management + alerting for proactive response.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q62" data-answer="A">
+      <h3><span class="qnum">Q62.</span> Why test VM restores regularly?</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Backups are only proven when restores succeed</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Restores never fail</span></label><label class="option"><span class="letter">C</span><span>Testing replaces firewalls</span></label><label class="option"><span class="letter">D</span><span>Testing deletes clusters safely always</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Recovery process verification for failures and DR readiness.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q63" data-answer="A">
+      <h3><span class="qnum">Q63.</span> Instant VM Recovery / similar features are used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Run a VM from backup storage quickly to reduce RTO</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Permanently replace production SAN</span></label><label class="option"><span class="letter">C</span><span>Disable replication</span></label><label class="option"><span class="letter">D</span><span>Remove need for change control</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Modern Veeam capability useful in bank outages.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q64" data-answer="A">
+      <h3><span class="qnum">Q64.</span> Replication lag rising on a critical VM means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Potential RPO breach if DR failover is required</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Guaranteed better performance</span></label><label class="option"><span class="letter">C</span><span>Extra Exchange CALs</span></label><label class="option"><span class="letter">D</span><span>Patches applied</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Must verify replication and failover copies.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q65" data-answer="A">
+      <h3><span class="qnum">Q65.</span> 3-2-1 rule for VM data protection:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>3 copies, 2 media/types, 1 offsite/offline/immutable</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>3 hosts in one rack only</span></label><label class="option"><span class="letter">C</span><span>Backup every 321 days</span></label><label class="option"><span class="letter">D</span><span>Keep 321 snapshots forever</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Resilience standard against hardware loss and ransomware.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q66" data-answer="A">
+      <h3><span class="qnum">Q66.</span> Immutable VM backups help protect against:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Ransomware deleting/encrypting backup copies</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Slow mouse scroll</span></label><label class="option"><span class="letter">C</span><span>Font mismatch</span></label><label class="option"><span class="letter">D</span><span>HDMI flicker</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Increasingly expected for financial institutions.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q67" data-answer="A">
+      <h3><span class="qnum">Q67.</span> Guest file-level restore is useful when:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Only specific files/folders are needed from a VM backup</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>The whole cluster must be rebuilt always</span></label><label class="option"><span class="letter">C</span><span>You want to delete the datastore</span></label><label class="option"><span class="letter">D</span><span>HA is disabled</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Faster, lower-impact recovery for file-server VMs/CIFS data.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q68" data-answer="A">
+      <h3><span class="qnum">Q68.</span> OEM and third-party backup tools on Windows/Linux/UNIX VMs require:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Compatibility testing, credential hygiene, and monitored job success</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>No updates ever</span></label><label class="option"><span class="letter">C</span><span>Domain Admin for all staff</span></label><label class="option"><span class="letter">D</span><span>Disabling logs</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert explicitly mentions OEM and third-party tools across OS environments.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 6 — Guest OS on VMs (Windows / Linux / UNIX) (Q69–Q78)</h2>
+
+    <article class="question" id="q69" data-answer="A">
+      <h3><span class="qnum">Q69.</span> Before a Windows Server VM joins AD it needs:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Correct DNS to domain controllers</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Exchange installed first</span></label><label class="option"><span class="letter">C</span><span>vSAN only</span></label><label class="option"><span class="letter">D</span><span>Rancher installed</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> DNS is foundational for Windows Server VMs in the bank.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q70" data-answer="A">
+      <h3><span class="qnum">Q70.</span> Safest first step for Windows File-Server VM migration:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Inventory shares, permissions, size, and dependencies; then plan cutover</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Delete shares immediately</span></label><label class="option"><span class="letter">C</span><span>Disable backups permanently</span></label><label class="option"><span class="letter">D</span><span>Remove VMware Tools forever</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert emphasizes Windows/File-Server sharing and data migrations.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q71" data-answer="A">
+      <h3><span class="qnum">Q71.</span> On a Linux VM, `du -sh *` helps:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Find which directories consume disk</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Create a vSwitch</span></label><label class="option"><span class="letter">C</span><span>Zone a SAN</span></label><label class="option"><span class="letter">D</span><span>Open vCenter</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Guest capacity troubleshooting before growing VMDKs.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q72" data-answer="A">
+      <h3><span class="qnum">Q72.</span> UNIX admin skills help with VMs because:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Many core/middleware systems are UNIX/Linux guests with similar admin concepts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>UNIX VMs cannot be backed up</span></label><label class="option"><span class="letter">C</span><span>UNIX has no permissions model</span></label><label class="option"><span class="letter">D</span><span>UNIX forbids virtualization</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Basic UNIX administration is an added advantage in the advert.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q73" data-answer="A">
+      <h3><span class="qnum">Q73.</span> After expanding a VMDK, you usually must also:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Grow the partition/filesystem inside the guest OS</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Delete VMware Tools</span></label><label class="option"><span class="letter">C</span><span>Disable NIC</span></label><label class="option"><span class="letter">D</span><span>Remove the VM from inventory</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> End-to-end VM storage operations skill (hypervisor + guest).</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q74" data-answer="A">
+      <h3><span class="qnum">Q74.</span> Time sync issues in Windows VMs can break:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Kerberos/AD authentication and log correlation</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only wallpaper themes</span></label><label class="option"><span class="letter">C</span><span>Only cable labels</span></label><label class="option"><span class="letter">D</span><span>Only rack doors</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Use VMware Tools/NTP design carefully in domain environments.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q75" data-answer="A">
+      <h3><span class="qnum">Q75.</span> Hardening a new VM image should include:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Patching, disabling unused services, controlled admin access, logging, AV/EDR</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Open RDP to the internet with blank password</span></label><label class="option"><span class="letter">C</span><span>Shared local admin for all departments</span></label><label class="option"><span class="letter">D</span><span>No monitoring agents</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Maintain information security throughout servers infrastructure space.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q76" data-answer="A">
+      <h3><span class="qnum">Q76.</span> Installing backup and monitoring agents on new VMs ensures:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Protection and visibility—avoid blind spots</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Automatic free SAN upgrade</span></label><label class="option"><span class="letter">C</span><span>Elimination of change control</span></label><label class="option"><span class="letter">D</span><span>Instant ISO creation</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> System management tools/plugins and backup infrastructure support.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q77" data-answer="A">
+      <h3><span class="qnum">Q77.</span> Linux service restart example:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>`systemctl restart sshd`</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>`vMotion --force-all`</span></label><label class="option"><span class="letter">C</span><span>`esxcli exchange repair`</span></label><label class="option"><span class="letter">D</span><span>`cifs-zone create`</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Daily Linux guest administration.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q78" data-answer="A">
+      <h3><span class="qnum">Q78.</span> A golden VM template for the bank should be:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Patched, hardened, tooled (VMware Tools/agents), and documented</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Unpatched and unique every time</span></label><label class="option"><span class="letter">C</span><span>Domain Admin nested by default for everyone</span></label><label class="option"><span class="letter">D</span><span>Excluded from backup forever</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Supports standardized functions across the bank.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 7 — Exchange, apps, monitoring on VMs (Q79–Q86)</h2>
+
+    <article class="question" id="q79" data-answer="A">
+      <h3><span class="qnum">Q79.</span> Microsoft Exchange on VMs still requires the admin to manage:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Mailbox databases, mail flow, certificates, and consistent backups</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only vMotion maps</span></label><label class="option"><span class="letter">C</span><span>Only FC zones</span></label><label class="option"><span class="letter">D</span><span>Only Rancher charts</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert includes Exchange server install/configure/maintain/support.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q80" data-answer="A">
+      <h3><span class="qnum">Q80.</span> Slow Outlook with Exchange DB VMDKs on a contended datastore suggests:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Storage latency/noisy neighbour—evidence via ESXi/SAN metrics</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only keyboard colour issues</span></label><label class="option"><span class="letter">C</span><span>Only mouse brand issues</span></label><label class="option"><span class="letter">D</span><span>Only desk location</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Monitor bottlenecks and work with teams on fixes.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q81" data-answer="A">
+      <h3><span class="qnum">Q81.</span> Application-aware backup of an Exchange VM is preferred because:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>It improves transactional consistency of mail databases</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Exchange cannot use virtual disks</span></label><label class="option"><span class="letter">C</span><span>SMTP forbids backups</span></label><label class="option"><span class="letter">D</span><span>DAGs prohibit snapshots of any kind always</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Protects messaging integrity for the bank.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q82" data-answer="A">
+      <h3><span class="qnum">Q82.</span> Monitoring VM infrastructure should track:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Host/VM CPU, memory, datastore latency/free space, network, snapshots, backup success</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only icon themes</span></label><label class="option"><span class="letter">C</span><span>Only chair height</span></label><label class="option"><span class="letter">D</span><span>Only mug counts</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Availability, performance, scalability, and security monitoring.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q83" data-answer="A">
+      <h3><span class="qnum">Q83.</span> Proactive alerts for VM backup failures should be:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Actionable and delivered to on-call with low noise</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Disabled to reduce email</span></label><label class="option"><span class="letter">C</span><span>Sent to no one</span></label><label class="option"><span class="letter">D</span><span>Generated only yearly</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert: configure alerts for proactive response times.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q84" data-answer="A">
+      <h3><span class="qnum">Q84.</span> Verifying failover copies for critical VMs means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Testing that replicas/DR VMs actually start and serve data within RPO/RTO</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Assuming replication is fine if primary is up</span></label><label class="option"><span class="letter">C</span><span>Never documenting results</span></label><label class="option"><span class="letter">D</span><span>Only pinging vCenter</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Verify replication, failover copies, and redundant data sets.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q85" data-answer="A">
+      <h3><span class="qnum">Q85.</span> Working with developers on a slow app VM includes:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Sharing infra metrics (CPU ready, memory balloon, disk latency) and testing fixes</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Refusing all data</span></label><label class="option"><span class="letter">C</span><span>Rebooting SAN blind daily</span></label><label class="option"><span class="letter">D</span><span>Removing monitoring</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert: identify bottlenecks and work with developers to implement fixes.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q86" data-answer="A">
+      <h3><span class="qnum">Q86.</span> Right-sizing a VM means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Allocating vCPU/RAM/disk appropriate to demand—avoid chronic overcommit waste</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Giving every VM 64 vCPU by default</span></label><label class="option"><span class="letter">C</span><span>Removing all limits forever</span></label><label class="option"><span class="letter">D</span><span>Disabling Tools</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Performance and capacity/scalability management.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 8 — Containers, Kubernetes, Rancher (Q87–Q92)</h2>
+
+    <article class="question" id="q87" data-answer="A">
+      <h3><span class="qnum">Q87.</span> Containers differ from VMs mainly because containers:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Share the host OS kernel and package apps more lightly</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Always include a full hardware BIOS each</span></label><label class="option"><span class="letter">C</span><span>Cannot be networked</span></label><label class="option"><span class="letter">D</span><span>Need no security controls</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Advert desires containers experience alongside VMware.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q88" data-answer="A">
+      <h3><span class="qnum">Q88.</span> Kubernetes is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>A container orchestration platform</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A VMware snapshot type</span></label><label class="option"><span class="letter">C</span><span>An Exchange connector</span></label><label class="option"><span class="letter">D</span><span>A tape library firmware</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Listed (as “kurbenets”) in the advert.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q89" data-answer="A">
+      <h3><span class="qnum">Q89.</span> A Pod in Kubernetes is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Smallest deployable unit (one or more containers)</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>An ESXi host profile</span></label><label class="option"><span class="letter">C</span><span>A VMX file</span></label><label class="option"><span class="letter">D</span><span>A CIFS ACL</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Foundational K8s concept.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q90" data-answer="A">
+      <h3><span class="qnum">Q90.</span> SUSE Rancher is mainly used to:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Manage Kubernetes clusters at scale</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Replace vCenter for ESXi HA</span></label><label class="option"><span class="letter">C</span><span>Configure FC zoning</span></label><label class="option"><span class="letter">D</span><span>Author Outlook rules</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Explicitly highly desired in the advert.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q91" data-answer="A">
+      <h3><span class="qnum">Q91.</span> In many banks, VMs and Kubernetes coexist because:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Classic systems stay on VMs while newer apps may run in containers</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Kubernetes deletes the need for ESXi always</span></label><label class="option"><span class="letter">C</span><span>VMs cannot run on SAN</span></label><label class="option"><span class="letter">D</span><span>Rancher replaces Veeam</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Realistic hybrid datacentre model for this role.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q92" data-answer="A">
+      <h3><span class="qnum">Q92.</span> Protecting containerized apps still requires:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Cluster backup/DR strategy, registry security, and underlying VM/host protection</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>No backups because containers are ephemeral always enough</span></label><label class="option"><span class="letter">C</span><span>Disabling RBAC</span></label><label class="option"><span class="letter">D</span><span>Sharing kubeconfig publicly</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Ties containers back to backup/recovery and security responsibilities.</div>
+        </div>
+    </article>
+    
+</section><section class="part"><h2>Part 9 — Security, ITIL, documentation, TCB behaviour (Q93–Q100)</h2>
+
+    <article class="question" id="q93" data-answer="A">
+      <h3><span class="qnum">Q93.</span> Securing the VM platform includes:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>ESXi/vCenter hardening, RBAC, patching, logging, segmented networks</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>One shared administrator@vsphere.local password on a whiteboard</span></label><label class="option"><span class="letter">C</span><span>Disabling audit events</span></label><label class="option"><span class="letter">D</span><span>Exposing DCUI to the internet</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Information security throughout servers infrastructure space.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q94" data-answer="A">
+      <h3><span class="qnum">Q94.</span> Patching VMware Tools and guest OS is important because:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Security fixes and compatibility/performance improvements</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>It only changes wallpaper</span></label><label class="option"><span class="letter">C</span><span>It removes the need for backups</span></label><label class="option"><span class="letter">D</span><span>It disables HA</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Maintain latest patches/firmware/plugins where applicable.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q95" data-answer="A">
+      <h3><span class="qnum">Q95.</span> In ITIL terms, a VM host outage restored via HA is primarily:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>An Incident (service impact/restore); recurring root cause may be a Problem</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>A marketing campaign</span></label><label class="option"><span class="letter">C</span><span>A loan product launch</span></label><label class="option"><span class="letter">D</span><span>A teller training module</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> ITIL certification is highly desired.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q96" data-answer="A">
+      <h3><span class="qnum">Q96.</span> Technical documentation for a VM cluster should include:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Diagrams, host/datastore inventory, network design, backup/DR steps, escalations</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Nothing—memory is enough</span></label><label class="option"><span class="letter">C</span><span>Only the cluster name</span></label><label class="option"><span class="letter">D</span><span>Only a screenshot of wallpaper</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Documentation must exist and remain current.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q97" data-answer="A">
+      <h3><span class="qnum">Q97.</span> 2nd-level support for a VM performance ticket means:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Deep-dive host/VM metrics, identify constraint, remediate or escalate with evidence</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Only reset the user password every time</span></label><label class="option"><span class="letter">C</span><span>Close without analysis</span></label><label class="option"><span class="letter">D</span><span>Blame the user always</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Provide 2nd-level support as stated in the advert.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q98" data-answer="A">
+      <h3><span class="qnum">Q98.</span> Tanzania Commercial Bank core values include:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Customer Focus, Trustworthy, Creativity, Teamwork, Excellence</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Delay, Blame, Secrecy, Chaos</span></label><label class="option"><span class="letter">C</span><span>Speed only</span></label><label class="option"><span class="letter">D</span><span>Hardware brand loyalty only</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> From the advert’s personal attributes section.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q99" data-answer="A">
+      <h3><span class="qnum">Q99.</span> Under P1 pressure (many VMs down), best practice is:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Methodical triage, protect data, communicate clearly, escalate early with facts</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Randomly reboot every SAN and switch at once</span></label><label class="option"><span class="letter">C</span><span>Hide the incident</span></label><label class="option"><span class="letter">D</span><span>Leave without handover</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Work quickly, accurately, consistently under pressure; methodical approach.</div>
+        </div>
+    </article>
+    
+
+    <article class="question" id="q100" data-answer="A">
+      <h3><span class="qnum">Q100.</span> Prioritizing work when VM backups failed and a new CIFS share is requested:</h3>
+      <div class="options">
+        <label class="option correct"><span class="letter">A</span><span>Fix backup/protection risk first; communicate timeline for the share request</span><span class="badge answer-only">Correct</span></label><label class="option"><span class="letter">B</span><span>Always do the newest email first ignoring risk</span></label><label class="option"><span class="letter">C</span><span>Ignore failed backups</span></label><label class="option"><span class="letter">D</span><span>Do neither until month-end</span></label>
+      </div>
+      
+        <div class="answer-panel answer-only">
+          <div class="answer-line"><strong>Answer:</strong> A</div>
+          <div class="explain"><strong>Explanation:</strong> Ability to prioritize work and meet deadlines—customer focus + risk management.</div>
+        </div>
+    </article>
+    
+</section>
+
+    <section class="card answer-only" id="answer-key">
+      <h2>Quick answer key</h2>
+      <table class="key-table">
+        <tr><td><b>1</b> B</td><td><b>2</b> A</td><td><b>3</b> A</td><td><b>4</b> A</td><td><b>5</b> A</td></tr><tr><td><b>6</b> A</td><td><b>7</b> A</td><td><b>8</b> A</td><td><b>9</b> A</td><td><b>10</b> A</td></tr><tr><td><b>11</b> A</td><td><b>12</b> A</td><td><b>13</b> A</td><td><b>14</b> A</td><td><b>15</b> A</td></tr><tr><td><b>16</b> A</td><td><b>17</b> A</td><td><b>18</b> A</td><td><b>19</b> A</td><td><b>20</b> A</td></tr><tr><td><b>21</b> A</td><td><b>22</b> A</td><td><b>23</b> A</td><td><b>24</b> A</td><td><b>25</b> A</td></tr><tr><td><b>26</b> A</td><td><b>27</b> A</td><td><b>28</b> A</td><td><b>29</b> A</td><td><b>30</b> A</td></tr><tr><td><b>31</b> A</td><td><b>32</b> A</td><td><b>33</b> A</td><td><b>34</b> A</td><td><b>35</b> A</td></tr><tr><td><b>36</b> A</td><td><b>37</b> A</td><td><b>38</b> A</td><td><b>39</b> A</td><td><b>40</b> A</td></tr><tr><td><b>41</b> A</td><td><b>42</b> A</td><td><b>43</b> A</td><td><b>44</b> A</td><td><b>45</b> A</td></tr><tr><td><b>46</b> A</td><td><b>47</b> A</td><td><b>48</b> A</td><td><b>49</b> A</td><td><b>50</b> A</td></tr><tr><td><b>51</b> A</td><td><b>52</b> A</td><td><b>53</b> A</td><td><b>54</b> A</td><td><b>55</b> A</td></tr><tr><td><b>56</b> A</td><td><b>57</b> A</td><td><b>58</b> A</td><td><b>59</b> A</td><td><b>60</b> A</td></tr><tr><td><b>61</b> A</td><td><b>62</b> A</td><td><b>63</b> A</td><td><b>64</b> A</td><td><b>65</b> A</td></tr><tr><td><b>66</b> A</td><td><b>67</b> A</td><td><b>68</b> A</td><td><b>69</b> A</td><td><b>70</b> A</td></tr><tr><td><b>71</b> A</td><td><b>72</b> A</td><td><b>73</b> A</td><td><b>74</b> A</td><td><b>75</b> A</td></tr><tr><td><b>76</b> A</td><td><b>77</b> A</td><td><b>78</b> A</td><td><b>79</b> A</td><td><b>80</b> A</td></tr><tr><td><b>81</b> A</td><td><b>82</b> A</td><td><b>83</b> A</td><td><b>84</b> A</td><td><b>85</b> A</td></tr><tr><td><b>86</b> A</td><td><b>87</b> A</td><td><b>88</b> A</td><td><b>89</b> A</td><td><b>90</b> A</td></tr><tr><td><b>91</b> A</td><td><b>92</b> A</td><td><b>93</b> A</td><td><b>94</b> A</td><td><b>95</b> A</td></tr><tr><td><b>96</b> A</td><td><b>97</b> A</td><td><b>98</b> A</td><td><b>99</b> A</td><td><b>100</b> A</td></tr>
+      </table>
+    </section>
+
+    <p class="footer-note">
+      Prepared for Tanzania Commercial Bank ICT Officer I (Datacentre &amp; Server Administrator) recruitment assessment.
+      Use Candidate mode for sitting the test; switch to Marker mode for answers and explanations.
+    </p>
+  </div>
+
+<script>
+  const body = document.body;
+  const btn = document.getElementById('toggleAnswers');
+  const pill = document.getElementById('modePill');
+  const printBtn = document.getElementById('printBtn');
+
+  function setMode(show) {
+    body.classList.toggle('show-answers', show);
+    btn.textContent = show ? 'Hide answers' : 'Show answers';
+    pill.textContent = show ? 'Marker mode' : 'Candidate mode';
+  }
+
+  btn.addEventListener('click', () => setMode(!body.classList.contains('show-answers')));
+  printBtn.addEventListener('click', () => window.print());
+
+  // Optional: ?answers=1 opens in marker mode
+  const params = new URLSearchParams(location.search);
+  if (params.get('answers') === '1') setMode(true);
+</script>
+</body>
+</html>
