@@ -381,7 +381,7 @@ A) SAN presents block (often VMFS); NAS presents files (often NFS)
 B) SAN is Windows-only  
 C) NAS cannot store VMDKs  
 D) SAN cannot be monitored  
-**Answer:** B is wrong — **Answer:** A  
+**Answer:** A  
 **Explanation:** Core storage concept for datacentre & server admin role.
 
 ---
